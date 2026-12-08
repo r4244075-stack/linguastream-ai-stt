@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes auroraShift {
+  0%, 100% {
+    transform: translate(0%, 0%) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(4%, -6%) scale(1.08) rotate(4deg);
+  }
+  66% {
+    transform: translate(-5%, 4%) scale(0.95) rotate(-3deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-18px) translateX(10px);
+  }
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes rippleOut {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-aurora {
+  animation: auroraShift 16s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraShift 20s ease-in-out infinite reverse;
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 12s linear infinite;
+}
+
+.animate-ripple {
+  animation: rippleOut 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+body {
+  background-color: #050814;
+  color: #f8fafc;
+}
