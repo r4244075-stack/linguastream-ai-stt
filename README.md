@@ -63,3 +63,15 @@ Open `http://localhost:3000`.
 
 - **Backend + PostgreSQL**: Deploy `backend/` to **Render**, **Railway**, or **Fly.io** with a managed PostgreSQL instance (`DATABASE_URL=postgresql+psycopg2://...`) and `GEMINI_API_KEY` set in environment variables.
 - **Frontend**: Deploy `frontend/` to **Vercel** (set `NEXT_PUBLIC_API_URL=https://your-backend-domain` and `NEXT_PUBLIC_WS_URL=wss://your-backend-domain`).
+
+## API Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Service health, active model, and database engine status |
+| `POST` | `/api/transcriptions` | Save a new transcription session |
+| `GET` | `/api/transcriptions` | List sessions with `search`, `language_hint`, `limit`, and `offset` |
+| `GET` | `/api/transcriptions/{id}` | Retrieve a single transcription record |
+| `PATCH` | `/api/transcriptions/{id}` | Update title, text, language hint, or tags |
+| `DELETE` | `/api/transcriptions/{id}` | Delete a transcription record |
+| `WS` | `/ws/transcribe` | Bidirectional 16kHz PCM audio stream to Gemini Live API |
