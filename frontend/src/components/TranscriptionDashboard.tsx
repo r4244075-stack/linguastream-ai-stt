@@ -9,6 +9,7 @@ import {
   Copy,
   Check,
   Download,
+  FileJson,
   Plus,
   FileText,
   Clock,
@@ -72,6 +73,18 @@ export default function TranscriptionDashboard({
     const a = document.createElement("a");
     a.href = url;
     a.download = `${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = (item: Transcription) => {
+    const blob = new Blob([JSON.stringify(item, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -296,6 +309,14 @@ export default function TranscriptionDashboard({
                     className="rounded-lg p-1.5 text-slate-400 transition hover:bg-indigo-500/15 hover:text-indigo-300"
                   >
                     <Download className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleExportJson(item)}
+                    title="Download .json"
+                    className="rounded-lg p-1.5 text-slate-400 transition hover:bg-violet-500/15 hover:text-violet-300"
+                  >
+                    <FileJson className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
